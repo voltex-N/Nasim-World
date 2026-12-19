@@ -1,0 +1,30 @@
+/* =========================================================
+   animations.css — انیمیشن‌های نرم
+   ========================================================= */
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(-115vh) rotate(360deg); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes sway { 0%, 100% { transform: rotateX(-22deg) rotateY(-35deg); } 50% { transform: rotateX(-18deg) rotateY(-15deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes shadowPulse { 0%, 100% { transform: scale(1); opacity: .8; } 50% { transform: scale(.85); opacity: .5; } }
+@keyframes shake { 0%, 100% { transform: rotateX(-22deg) rotateY(-35deg); } 20% { transform: rotateX(-22deg) rotateY(-35deg) rotateZ(-5deg); } 40% { transform: rotateX(-22deg) rotateY(-35deg) rotateZ(5deg); } 60% { transform: rotateX(-22deg) rotateY(-35deg) rotateZ(-3deg); } 80% { transform: rotateX(-22deg) rotateY(-35deg) rotateZ(3deg); } }
+@keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes viewIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wiggle { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-8deg); } 96% { transform: rotate(8deg); } }
+@keyframes envWiggle { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-12deg); } 94% { transform: rotate(10deg); } 97% { transform: rotate(-5deg); } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.reveal { animation: fadeUp .6s var(--ease) both; }
+.fade-in { animation: fadeIn .6s var(--ease); }
+.reveal-scroll { opacity: 0; transform: translateY(40px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal-scroll.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; scroll-behavior: auto !important; }
+  .float-g { display: none; }
+  .reveal-scroll { opacity: 1; transform: none; }
+}

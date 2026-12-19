@@ -1,0 +1,159 @@
+/* =========================================================
+   NASIM WORLD — games.css  (فهرست بازی‌ها و ۱۲ بازی)
+   ========================================================= */
+
+/* ---------- فهرست بازی‌ها ---------- */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.game-card { position: relative; display: flex; flex-direction: column; gap: .2rem; padding: 1.3rem 1.2rem 1rem; border-radius: var(--r-lg);
+  background: linear-gradient(160deg, #fff 0%, var(--gc, #e3e9ff) 140%); box-shadow: var(--shadow-sm); border: 1px solid rgba(255, 255, 255, .8);
+  transition: transform .35s var(--ease), box-shadow .35s; overflow: hidden; }
+.game-card::before { content: ''; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: var(--gc, #e3e9ff); opacity: .55; top: -60px; inset-inline-end: -50px; transition: transform .5s var(--ease); }
+.game-card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: var(--shadow); }
+.game-card:hover::before { transform: scale(1.35); }
+.game-card > * { position: relative; }
+.game-ic { font-size: 2.6rem; line-height: 1; margin-bottom: .3rem; transition: transform .4s var(--ease); }
+.game-card:hover .game-ic { transform: scale(1.15) rotate(-8deg); }
+.game-card h3 { font-family: var(--font-brand); direction: ltr; text-align: right; font-size: 1.15rem; color: var(--pink-700); margin: 0; }
+.game-card p { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .5rem; flex: 1; }
+.game-meta { display: flex; justify-content: space-between; font-size: .78rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: .5rem; }
+.game-done { position: absolute; top: .7rem; inset-inline-start: .7rem; width: 28px; height: 28px; border-radius: 50%; background: var(--grad-btn); color: #fff; display: grid; place-items: center; font-weight: 800; box-shadow: var(--shadow-sm); z-index: 1; }
+.game-card.done { border-color: var(--pink-200); }
+
+/* ---------- قاب هر بازی ---------- */
+.game-top { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.game-name { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 180px; }
+.game-name span { font-size: 2rem; }
+.game-name h1 { font-family: var(--font-brand); direction: ltr; color: var(--pink-700); margin: 0; font-size: 1.6rem; }
+.scoreboard { display: flex; gap: .5rem; }
+.sb { background: #fff; border-radius: var(--r); padding: .3rem .9rem; text-align: center; box-shadow: var(--shadow-sm); min-width: 78px; }
+.sb small { display: block; font-size: .72rem; color: var(--ink-soft); }
+.sb strong { font-size: 1.25rem; color: var(--pink-700); display: inline-block; }
+.sb strong.bump { animation: pop .35s var(--ease); }
+.game-bar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.game-status { margin-inline-start: auto; font-weight: 600; color: var(--purple-600); background: rgba(255, 255, 255, .7); padding: .25rem .9rem; border-radius: 99px; min-height: 1.9em; }
+.game-status:empty { display: none; }
+.game-stage { position: relative; min-height: 380px; background: rgba(255, 255, 255, .9); border-radius: var(--r-xl);
+  box-shadow: var(--shadow); padding: 1.2rem; border: 1px solid rgba(255, 255, 255, .9); overflow: hidden; }
+.game-intro { text-align: center; padding: 2rem 1rem; max-width: 560px; margin: 0 auto; animation: fadeUp .5s var(--ease); }
+.game-intro-ic { font-size: 4.5rem; animation: floaty 3s ease-in-out infinite; }
+.game-intro h2 { font-family: var(--font-brand); direction: ltr; color: var(--pink-700); font-size: 2rem; }
+.game-intro p { color: var(--ink-soft); margin-bottom: 1.2rem; }
+.game-over { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem;
+  background: rgba(246, 248, 255, .9); animation: fadeIn .4s; }
+.game-over > * { animation: fadeUp .5s var(--ease) both; }
+.go-ic { font-size: 4.5rem; animation: pop .6s var(--ease); }
+.game-over h2 { font-size: 2rem; color: var(--pink-700); }
+.game-over.lose h2 { color: var(--purple-600); }
+.go-score { font-size: 1.1rem; display: flex; gap: .5rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.go-score strong { font-size: 1.6rem; color: var(--pink-700); }
+
+/* ---------- Memory ---------- */
+.mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; max-width: 520px; margin: 0 auto; perspective: 900px; }
+.mem-c { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .5s var(--ease); }
+.mem-c span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; font-size: clamp(1.6rem, 6vw, 2.4rem); box-shadow: var(--shadow-sm); }
+.mem-back { background: var(--grad-btn); color: #fff; font-size: 1.4rem !important; }
+.mem-front { background: #fff; transform: rotateY(180deg); border: 3px solid var(--pink-100); }
+.mem-c.open { transform: rotateY(180deg); }
+.mem-c.ok .mem-front { border-color: var(--pink-300); background: var(--pink-50); animation: pop .4s; }
+
+/* ---------- Puzzle ---------- */
+.pz-wrap { display: flex; gap: 1.2rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.pz-grid { display: grid; gap: 4px; width: min(420px, 100%); aspect-ratio: 1; background: var(--pink-100); padding: 4px; border-radius: 18px; box-shadow: var(--shadow); }
+.pz-tile { border: 0; border-radius: 10px; cursor: pointer; transition: transform .15s; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); }
+.pz-tile:hover:not(.empty) { transform: scale(.97); }
+.pz-tile.empty { background: rgba(255, 255, 255, .5); cursor: default; box-shadow: inset 0 2px 8px rgba(100, 120, 180, .2); }
+.pz-ref { width: 140px; text-align: center; }
+.pz-ref img { border-radius: 14px; box-shadow: var(--shadow-sm); aspect-ratio: 1; object-fit: cover; width: 100%; }
+
+/* ---------- Quiz (Love Quiz / Python Challenge) ---------- */
+.quiz-box { max-width: 640px; margin: 0 auto; animation: fadeUp .4s var(--ease); }
+.quiz-prog { font-size: .85rem; color: var(--ink-soft); text-align: center; }
+.quiz-timer { height: 8px; background: var(--pink-100); border-radius: 99px; overflow: hidden; margin: .4rem 0 1rem; }
+.quiz-timer > div { height: 100%; width: 100%; background: var(--grad-btn); border-radius: 99px; transition: width .1s linear; }
+.quiz-q { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 1rem; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.quiz-opt { padding: .9rem 1rem; border-radius: var(--r); border: 2px solid var(--pink-100); background: #fff; cursor: pointer; font-size: 1rem; transition: all .2s; box-shadow: var(--shadow-sm); }
+.quiz-opt:hover:not(:disabled) { border-color: var(--pink-300); transform: translateY(-2px); }
+.quiz-opt.right { background: #e7f9ee; border-color: #6fcf97; }
+.quiz-opt.wrong { background: #e8ebff; border-color: #ff8fa3; animation: shake .4s; }
+.quiz-opt:disabled { cursor: default; }
+.py-code { background: #1e1e2e; color: #ede0ff; border-radius: var(--r); padding: 1rem 1.2rem; font-family: 'Fira Code', Consolas, monospace; font-size: 1rem; line-height: 1.6; text-align: left; overflow-x: auto; margin: 0 0 1rem; box-shadow: var(--shadow-sm); white-space: pre; }
+.py-opts .quiz-opt { font-family: 'Fira Code', Consolas, monospace; direction: ltr; }
+.py-why { text-align: center; margin-top: .8rem; min-height: 1.6em; opacity: 0; transition: opacity .3s; color: var(--purple-600); font-weight: 600; }
+.py-why.show { opacity: 1; }
+
+/* ---------- Guess the Date ---------- */
+.gd-feedback { text-align: center; font-weight: 600; min-height: 1.8em; margin-top: .6rem; color: var(--purple-600); }
+
+/* ---------- Treasure Hunt ---------- */
+.tr-hint { text-align: center; font-weight: 700; margin-bottom: .8rem; color: var(--purple-600); min-height: 1.8em; }
+.tr-grid { display: grid; gap: 5px; max-width: 460px; margin: 0 auto; padding: 8px; border-radius: 18px;
+  background: linear-gradient(135deg, #c9efc0, #a8dca0); box-shadow: inset 0 0 0 4px #fff, var(--shadow); }
+.tr-cell { aspect-ratio: 1; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .35); font-size: clamp(1rem, 4.4vw, 1.4rem); cursor: pointer; transition: transform .15s, background .2s; }
+.tr-cell:hover:not(:disabled) { transform: scale(1.08); background: rgba(255, 255, 255, .6); }
+.tr-cell:disabled { background: #f7e3c4; cursor: default; }
+
+/* ---------- Catch the Hearts ---------- */
+.catch-cv { display: block; width: 100%; height: min(62vh, 520px); border-radius: var(--r-lg); background: linear-gradient(180deg, #e8edff 0%, #eee4ff 70%, #d9e1ff 100%); cursor: none; touch-action: none; }
+
+/* ---------- Typing ---------- */
+.ty-box { max-width: 720px; margin: 0 auto; }
+.ty-target { font-size: 1.25rem; line-height: 2.2; background: #fff; padding: 1rem 1.2rem; border-radius: var(--r); box-shadow: var(--shadow-sm); margin-bottom: .8rem; user-select: none; }
+.ty-target .ok { color: #3fae6e; }
+.ty-target .bad { color: #fff; background: #ff8fa3; border-radius: 4px; }
+.ty-target .cur { border-bottom: 3px solid var(--pink-500); }
+.ty-input { width: 100%; font-size: 1.15rem; }
+
+/* ---------- Tic Tac Toe ---------- */
+.ttt-wrap { max-width: 400px; margin: 0 auto; text-align: center; }
+.ttt-levels { display: flex; gap: .4rem; justify-content: center; margin-bottom: .6rem; }
+.ttt-levels .chip { cursor: pointer; border: 0; font: inherit; }
+.ttt-levels .chip.on { background: var(--grad-btn); color: #fff; }
+.ttt-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; font-size: .9rem; color: var(--ink-soft); }
+.ttt-info strong { font-size: 1.2rem; color: var(--pink-700); }
+.ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--lilac-200); padding: 8px; border-radius: 22px; box-shadow: var(--shadow); }
+.ttt-c { aspect-ratio: 1; border: 0; border-radius: 16px; background: #fff; font-size: clamp(2rem, 11vw, 3.4rem); cursor: pointer; transition: transform .15s, background .2s; }
+.ttt-c:hover:not(.filled) { background: var(--pink-50); transform: scale(.96); }
+.ttt-c.filled { animation: pop .3s var(--ease); cursor: default; }
+.ttt-c.win { background: var(--pink-100); animation: heartbeat 1s ease-in-out infinite; }
+
+/* ---------- Word Scramble ---------- */
+.ws-box { max-width: 600px; margin: 0 auto; text-align: center; }
+.ws-hint { font-size: 1.05rem; color: var(--purple-600); font-weight: 600; }
+.ws-slots, .ws-tiles { display: flex; justify-content: center; gap: .45rem; flex-wrap: wrap; margin: .8rem 0; }
+.ws-slot { width: 52px; height: 58px; border-radius: 14px; border: 2px dashed var(--pink-300); background: rgba(255, 255, 255, .7); font-size: 1.6rem; font-weight: 800; cursor: pointer; color: var(--pink-700); }
+.ws-slot.full { border-style: solid; background: #fff; animation: pop .25s; }
+.ws-slot.locked { background: var(--lilac-100); border-color: var(--purple-400); cursor: default; }
+.ws-slots.ok .ws-slot { background: #e7f9ee; border-color: #6fcf97; }
+.ws-slots.shake { animation: shake .4s; }
+.ws-tile { width: 52px; height: 58px; border-radius: 14px; border: 0; background: var(--grad-btn); color: #fff; font-size: 1.6rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .15s, opacity .2s; }
+.ws-tile:hover:not(:disabled) { transform: translateY(-3px); }
+.ws-tile:disabled { opacity: .2; transform: scale(.85); cursor: default; }
+.ws-fb { min-height: 1.8em; font-weight: 700; }
+.ws-fb.good { color: #3fae6e; } .ws-fb.bad { color: var(--pink-700); }
+
+/* ---------- Find the Differences ---------- */
+.df-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.df-panel { text-align: center; }
+.df-panel small { color: var(--ink-soft); }
+.df-svg { width: 100%; height: auto; border-radius: var(--r); box-shadow: var(--shadow-sm); cursor: crosshair; background: #f3f4ff; border: 3px solid #fff; touch-action: manipulation; }
+.df-mark { fill: none; stroke: #ff2d7a; stroke-width: 5; stroke-dasharray: 6 4; animation: pop .4s var(--ease); transform-box: fill-box; transform-origin: center; }
+.df-miss { fill: #4561e0; font-size: 34px; font-weight: 800; text-anchor: middle; dominant-baseline: middle; animation: fadeIn .2s; }
+
+/* ---------- Hidden Objects ---------- */
+.ho-room { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; box-shadow: inset 0 0 0 4px #fff, var(--shadow);
+  background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, .8), transparent 30%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .25) 0 2px, transparent 2px 60px),
+    linear-gradient(180deg, #e3e9ff 0%, #eee3ff 62%, #e9c9b0 62%, #dcb79c 100%); }
+.ho-item { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; line-height: 1; transition: filter .2s; filter: saturate(.92); }
+.ho-item:hover { filter: saturate(1.2) drop-shadow(0 0 4px #fff); }
+.ho-item.found { animation: hoFound .7s var(--ease) forwards; pointer-events: none; }
+.ho-item.nope { animation: shake .35s; }
+.ho-item.hint { animation: hoHint .55s ease-in-out 4; filter: drop-shadow(0 0 10px #ff2d7a); z-index: 2; }
+.ho-room.miss { animation: shake .3s; }
+.ho-list { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .9rem; }
+.ho-target { display: inline-flex; align-items: center; gap: .35rem; background: #fff; padding: .3rem .8rem; border-radius: 99px; box-shadow: var(--shadow-sm); font-weight: 600; }
+.ho-target b { font-size: 1.3rem; }
+.ho-target.got { text-decoration: line-through; opacity: .5; background: var(--pink-50); }
+@keyframes hoFound { 50% { transform: scale(1.8); filter: drop-shadow(0 0 12px #6f8bff); } 100% { transform: scale(.4); opacity: 0; } }
+@keyframes hoHint { 50% { transform: scale(1.6); } }

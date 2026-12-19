@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b6c3f7">
+  <meta name="description" content="NASIM WORLD — A little world, made just for you.">
+  <title>NASIM WORLD 💜</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <!-- فونت‌ها: اگر اینترنت قطع باشد، فونت‌های سیستمی جایگزین می‌شوند -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&family=Pacifico&family=Fira+Code:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- پس‌زمینه قلب‌ها و ستاره‌های شناور -->
+  <div id="sky" aria-hidden="true"></div>
+
+  <!-- ===== صفحه جعبه هدیه ===== -->
+  <section id="gift-screen" class="gift-screen" aria-label="جعبه هدیه">
+    <canvas id="gift-particles"></canvas>
+    <div class="gift-title">
+      <h1 class="brand">NASIM WORLD</h1>
+      <p class="brand-sub">A little world, made just for you.</p>
+    </div>
+    <div class="gift-stage">
+      <div class="gift-glow"></div>
+      <button class="gift" id="gift" aria-label="باز کردن هدیه">
+        <div class="gift-box">
+          <div class="face front"></div><div class="face back"></div>
+          <div class="face left"></div><div class="face right"></div>
+          <div class="face bottom"></div>
+          <div class="ribbon-v"></div>
+        </div>
+        <div class="gift-lid">
+          <div class="face top"></div>
+          <div class="face front"></div><div class="face back"></div>
+          <div class="face left"></div><div class="face right"></div>
+        </div>
+        <div class="gift-bow"><span class="loop l"></span><span class="loop r"></span><span class="knot"></span></div>
+        <div class="gift-light"></div>
+      </button>
+      <div class="gift-shadow"></div>
+    </div>
+    <p class="gift-hint" id="gift-hint">روی هدیه‌ات بزن 🎁</p>
+    <div class="gift-welcome" id="gift-welcome">
+      <h2>سلام نسیم 💜</h2>
+      <p>به دنیای کوچیکت خوش اومدی…<br>اینجا همه‌چیز فقط برای توئه.</p>
+      <button class="btn btn-primary btn-lg" id="enter-world">ورود به دنیای نسیم ✨</button>
+    </div>
+  </section>
+
+  <!-- ===== اپلیکیشن اصلی ===== -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <a href="#/home" class="logo" id="logo" title="خانه">
+        <span class="logo-heart">💜</span>
+        <span class="logo-text">NASIM WORLD</span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="منوی اصلی"></nav>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="منو" aria-expanded="false">☰</button>
+    </header>
+    <div class="drawer" id="drawer" hidden></div>
+    <main id="view" class="view" tabindex="-1"></main>
+    <footer class="footer">ساخته‌شده با 💜 برای نسیم · <span class="en">A little world, made just for you.</span></footer>
+  </div>
+
+  <!-- لایه‌های عمومی -->
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem;text-align:center">برای دیدن NASIM WORLD باید JavaScript فعال باشد 💜</p></noscript>
+
+  <!-- اسکریپت‌ها (بدون ماژول تا روی GitHub Pages و حتی بدون سرور هم بالا بیاید) -->
+  <script src="js/jalali.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/gift.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/memories.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/diary.js"></script>
+  <script src="js/games.js"></script>
+  <script src="games/memory/memory.js"></script>
+  <script src="games/quiz/quiz.js"></script>
+  <script src="games/heart-flight/heart-flight.js"></script>
+  <script src="games/treasure/treasure.js"></script>
+  <script src="games/catch-hearts/catch-hearts.js"></script>
+  <script src="games/puzzle/puzzle.js"></script>
+  <script src="games/typing/typing.js"></script>
+  <script src="games/python-challenge/python-challenge.js"></script>
+  <script src="games/tictactoe/tictactoe.js"></script>
+  <script src="games/word-scramble/word-scramble.js"></script>
+  <script src="games/differences/differences.js"></script>
+  <script src="games/hidden-objects/hidden-objects.js"></script>
+  <script src="js/pyworker.js"></script>
+  <script src="js/laboratory.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

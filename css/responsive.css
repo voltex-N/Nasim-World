@@ -1,0 +1,86 @@
+/* =========================================================
+   NASIM WORLD — responsive.css  (تبلت و موبایل)
+   ========================================================= */
+@media (max-width: 1100px) {
+  .nav-t { display: none; }
+  .nav-link { padding: .4rem .55rem; font-size: 1.1rem; }
+  .letters-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .music-layout2 { grid-template-columns: 1fr; }
+  .section-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-body { grid-template-columns: 1fr; }
+  .admin-side { position: static; flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: .4rem; }
+  .admin-side::-webkit-scrollbar { display: none; }
+  .admin-tab { white-space: nowrap; flex-shrink: 0; }
+  .admin-tab:hover { transform: none; }
+}
+
+@media (max-width: 820px) {
+  .topnav { display: none; }
+  .menu-btn { display: grid; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .letters-grid { grid-template-columns: repeat(3, 1fr); }
+  /* تایم‌لاین یک‌طرفه */
+  .timeline::before { left: auto; right: 20px; margin: 0; }
+  .tl-item, .tl-item.left, .tl-item.right { width: 100%; margin-inline-start: 0; padding: 0 3.6rem 1.6rem 0; }
+  .tl-item.left .tl-dot, .tl-item.right .tl-dot { inset-inline-start: 0; inset-inline-end: auto; }
+  /* دفتر تک‌صفحه‌ای */
+  .spread { grid-template-columns: 1fr; padding: 10px; }
+  .spread .page:first-child, .spread .page:last-child { border-radius: 8px; }
+}
+
+@media (max-width: 600px) {
+  :root { --header-h: 58px; }
+  .view { padding: 1rem .8rem 5rem; }
+  .topbar { padding: 0 .8rem; }
+  .logo-text { font-size: 1.1rem; }
+  .page-head { margin-bottom: 1rem; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1; }
+  .hero { padding: 1.3rem 1.2rem; flex-direction: column; align-items: flex-start; }
+  .stats { gap: .6rem; }
+  .section-grid { gap: .7rem; }
+  .letters-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery { columns: 2 140px; column-gap: .6rem; }
+  .toolbar .search { flex-basis: 100%; }
+  .toolbar select.input { flex: 1; }
+  .modal-back { padding: .5rem; align-items: flex-end; }
+  .modal { border-radius: var(--r-lg) var(--r-lg) 0 0; max-height: 92vh; }
+  .daily-pop { inset-inline-end: 1rem; inset-inline-start: 1rem; width: auto; bottom: 1rem; }
+  .ach-pop { width: calc(100vw - 1.5rem); }
+  .page { min-height: 440px; padding: 1.6rem 1.3rem 2.6rem 1.1rem; }
+  .gift { --s: 140px; }
+  .gift-stage { transform: scale(.82); }
+
+  /* بازی‌ها */
+  .games-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .game-card { padding: 1rem .9rem .8rem; }
+  .game-card p { display: none; }
+  .game-ic { font-size: 2.1rem; }
+  .game-top { gap: .5rem; }
+  .game-name h1 { font-size: 1.25rem; }
+  .game-stage { padding: .8rem; min-height: 340px; border-radius: var(--r-lg); }
+  .game-status { margin-inline-start: 0; width: 100%; text-align: center; font-size: .88rem; }
+  .quiz-opts { grid-template-columns: 1fr; }
+  .df-wrap { grid-template-columns: 1fr; gap: .6rem; }
+  .ws-slot, .ws-tile { width: 42px; height: 48px; font-size: 1.3rem; }
+  .pz-ref { width: 100px; }
+  .ho-room { aspect-ratio: 4 / 5; }
+
+  /* ادمین */
+  .adm-row { flex-wrap: wrap; }
+  .adm-acts { width: 100%; justify-content: flex-end; }
+  .adm-thumb { width: 52px; height: 52px; }
+}
+
+@media (max-width: 380px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .section-grid { grid-template-columns: 1fr 1fr; }
+  .games-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (hover: none) {
+  .page-acts, .tl-acts { opacity: 1 !important; }
+}
